@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Microservice IA - Cours complet</title>
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+<div class="navbar">
+
+<a href="#">Introduction</a>
+
+<a href="#">Architecture</a>
+
+<a href="#">Technologies</a>
+
+<a href="#">Fonctionnement</a>
+
+<a href="#">Concepts</a>
+
+<a href="#">Conclusion</a>
+
+</div>
+
+
+
+<div class="container">
+
+<h1>Microservice IA avec Python 3 + FastAPI + PyMySQL</h1>
+
+
+
+<div class="section">
+
+<h2>1. Définition d’un microservice</h2>
+
+<p>
+
+Un microservice est une petite application backend spécialisée dans une seule tâche précise.
+
+Contrairement aux applications monolithiques, les microservices permettent de découper un système en plusieurs services indépendants.
+
+Chaque microservice peut être développé, modifié et déployé sans affecter les autres.
+
+</p>
+
+<p>
+
+Exemple d’architecture réelle :
+
+</p>
+
+<code>
+
+Application Fintech :
+
+Auth Service
+
+Payment Service
+
+AI Analysis Service
+
+Notification Service
+
+Database Service
+
+</code>
+
+<p>
+
+Chaque service a une responsabilité unique.
+
+Cela améliore :
+
+Maintenance
+
+Scalabilité
+
+Organisation du code
+
+Performance
+
+</p>
+
+</div>
+
+
+
+<div class="section">
+
+<h2>2. Définition d’un microservice IA</h2>
+
+<p>
+
+Un microservice IA est un service backend qui applique un traitement intelligent sur des données.
+
+</p>
+
+<h3>Fonctionnement :</h3>
+
+<ul>
+
+<li>Réception données utilisateur</li>
+
+<li>Validation des données</li>
+
+<li>Analyse IA</li>
+
+<li>Sauvegarde résultat</li>
+
+<li>Retour réponse</li>
+
+</ul>
+
+<h3>Architecture logique :</h3>
+
+<code>
+
+Client
+
+↓
+
+FastAPI API
+
+↓
+
+AI Service
+
+↓
+
+Database Service
+
+↓
+
+JSON Response
+
+</code>
+
+</div>
+
+
+
+<div class="section">
+
+<h2>3. Technologies utilisées</h2>
+
+<h3>Python 3</h3>
+
+<p>
+
+Python est utilisé car il possède le meilleur écosystème IA.
+
+</p>
+
+<ul>
+
+<li>TensorFlow</li>
+
+<li>PyTorch</li>
+
+<li>Scikit-learn</li>
+
+<li>Pandas</li>
+
+<li>Numpy</li>
+
+</ul>
+
+
+<h3>FastAPI</h3>
+
+<p>
+
+FastAPI est un framework backend permettant de créer des APIs rapides.
+
+Avantages :
+
+</p>
+
+<ul>
+
+<li>Très rapide</li>
+
+<li>Validation automatique</li>
+
+<li>Documentation automatique</li>
+
+<li>Typage Python</li>
+
+<li>Async support</li>
+
+</ul>
+
+<h3>PyMySQL</h3>
+
+<p>
+
+PyMySQL permet la communication entre Python et MySQL.
+
+</p>
+
+<h3>MySQL</h3>
+
+<p>
+
+Base relationnelle pour stocker :
+
+</p>
+
+<ul>
+
+<li>Données utilisateur</li>
+
+<li>Résultats IA</li>
+
+<li>Historique</li>
+
+<li>Logs</li>
+
+</ul>
+
+</div>
+
+
+
+<div class="section">
+
+<h2>4. Architecture projet professionnelle</h2>
+
+<code>
+
+ai-microservice/
+
+main.py
+
+database.py
+
+models.py
+
+schemas.py
+
+crud.py
+
+ai_service.py
+
+config.py
+
+</code>
+
+<h3>Rôle fichiers :</h3>
+
+<ul>
+
+<li>main.py → API routes</li>
+
+<li>database.py → connexion MySQL</li>
+
+<li>models.py → tables database</li>
+
+<li>schemas.py → validation API</li>
+
+<li>crud.py → opérations database</li>
+
+<li>ai_service.py → logique IA</li>
+
+</ul>
+
+</div>
+
+
+
+<div class="section">
+
+<h2>5. Cycle de fonctionnement complet</h2>
+
+<code>
+
+1 Client envoie requête POST
+
+2 FastAPI reçoit
+
+3 Validation schemas
+
+4 IA analyse texte
+
+5 Résultat sauvegardé
+
+6 JSON retourné
+
+</code>
+
+<h3>Exemple :</h3>
+
+<code>
+
+POST /analyze
+
+{
+
+"text":"profit entreprise"
+
+}
+
+</code>
+
+Réponse :
+
+<code>
+
+{
+
+"input":"profit entreprise",
+
+"result":"Opportunité détectée"
+
+}
+
+</code>
+
+</div>
+
+
+
+<div class="section">
+
+<h2>6. Concepts backend importants</h2>
+
+<h3>API REST</h3>
+
+<ul>
+
+<li>GET → lire</li>
+
+<li>POST → créer</li>
+
+<li>PUT → modifier</li>
+
+<li>DELETE → supprimer</li>
+
+</ul>
+
+<h3>JSON</h3>
+
+<code>
+
+{
+
+"text":"analyse bilan"
+
+}
+
+</code>
+
+<h3>ORM</h3>
+
+<p>
+
+ORM transforme SQL en objets Python.
+
+</p>
+
+Sans ORM :
+
+<code>
+
+SELECT * FROM predictions;
+
+</code>
+
+Avec ORM :
+
+<code>
+
+db.query(Prediction).all()
+
+</code>
+
+<h3>Dependency Injection</h3>
+
+<code>
+
+db:Session = Depends(get_db)
+
+</code>
+
+</div>
+
+
+
+<div class="section">
+
+<h2>7. Bonnes pratiques ingénieur</h2>
+
+<ul>
+
+<li>Séparer API et logique</li>
+
+<li>Validation données</li>
+
+<li>Hash passwords</li>
+
+<li>JWT Auth</li>
+
+<li>Logs</li>
+
+<li>Error handling</li>
+
+<li>Testing</li>
+
+<li>Documentation</li>
+
+</ul>
+
+</div>
+
+
+
+<div class="section">
+
+<h2>8. Optimisations production</h2>
+
+<ul>
+
+<li>Redis cache</li>
+
+<li>Background tasks</li>
+
+<li>Async routes</li>
+
+<li>Docker</li>
+
+<li>Kubernetes</li>
+
+<li>Load balancer</li>
+
+</ul>
+
+</div>
+
+
+
+<div class="section">
+
+<h2>9. Evolution IA possible</h2>
+
+<ul>
+
+<li>NLP analyse texte</li>
+
+<li>Classification ML</li>
+
+<li>Prediction</li>
+
+<li>Fraud detection</li>
+
+<li>Financial AI</li>
+
+<li>Recommendation engine</li>
+
+<li>Computer Vision</li>
+
+<li>RAG systems</li>
+
+<li>Vector database</li>
+
+<li>LLM integration</li>
+
+</ul>
+
+</div>
+
+
+
+<div class="section">
+
+<h2>10. Domaines utilisation</h2>
+
+<ul>
+
+<li>Banques → analyse crédit</li>
+
+<li>Ecommerce → recommandations</li>
+
+<li>Comptabilité → analyse bilans</li>
+
+<li>Santé → diagnostic assisté</li>
+
+<li>Cybersécurité → anomalies</li>
+
+</ul>
+
+</div>
+
+
+
+<div class="section">
+
+<h2>11. Avantages microservices</h2>
+
+<ul>
+
+<li>Modularité</li>
+
+<li>Maintenance facile</li>
+
+<li>Scalabilité</li>
+
+<li>Résilience</li>
+
+<li>Déploiement indépendant</li>
+
+</ul>
+
+<h2>Inconvénients</h2>
+
+<ul>
+
+<li>Complexité architecture</li>
+
+<li>Communication services</li>
+
+<li>Monitoring nécessaire</li>
+
+</ul>
+
+</div>
+
+
+
+<div class="section">
+
+<h2>12. Compétences nécessaires</h2>
+
+<ul>
+
+<li>Python avancé</li>
+
+<li>SQL</li>
+
+<li>API Design</li>
+
+<li>Architecture logicielle</li>
+
+<li>Machine Learning</li>
+
+<li>Docker</li>
+
+<li>Git</li>
+
+<li>Sécurité backend</li>
+
+</ul>
+
+</div>
+
+
+
+<div class="section">
+
+<h2>Conclusion</h2>
+
+<p>
+
+Un microservice IA avec Python FastAPI et PyMySQL est une architecture moderne utilisée dans les startups IA SaaS et fintech.
+
+Cette approche permet de construire des systèmes robustes intelligents et évolutifs.
+
+</p>
+
+</div>
+
+
+
+</div>
+
+
+<div class="footer">
+
+Cours Backend IA — Architecture Microservices
+
+</div>
+
+
+</body>
+
+</html>
